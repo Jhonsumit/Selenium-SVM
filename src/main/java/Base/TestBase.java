@@ -1,5 +1,6 @@
 package Base;
 
+import Utility.ReadData;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -10,30 +11,27 @@ public class TestBase {
 
     public static WebDriver driver;
 
-    public void initialization() {
+    public void initialization() throws Exception {
 
-        String browser = "chrome";
+        String browser = ReadData.readPropertyFile("browser");
 
-            if(browser.equals("chrome"))
-        {
+        if (!browser.equals("chrome")) {
+            if (browser.equals("firefox")) {
+                WebDriverManager.firefoxdriver().setup();
+                driver = new FirefoxDriver();
+                System.out.println("Firefox executed");
+            } else if (browser.equals("edge")) {
+                WebDriverManager.edgedriver().setup();
+                driver = new EdgeDriver();
+            }
+        } else {
             WebDriverManager.chromedriver().setup();
             driver = new ChromeDriver();
             System.out.println("ChromeExecuted");
         }
-        else if (browser.equals("firefox"))
-        {
-            WebDriverManager.firefoxdriver().setup();
-            driver = new FirefoxDriver();
-            System.out.println("Firefox executed");
-        }
-        else if (browser.equals("edge"))
-        {
-            WebDriverManager.edgedriver().setup();
-            driver = new EdgeDriver();
-        }
 
         driver.manage().window().maximize();
-        driver.get("https://www.saucedemo.com/");
+        driver.get(ReadData.readPropertyFile("url"));
 
 
     }

@@ -11,12 +11,14 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
+import java.io.FileNotFoundException;
+
 public class LoginPageTest extends TestBase {
 
     LoginPage login;
 
     @BeforeMethod
-    public void setup() {
+    public void setup() throws Exception {
         initialization();
         login = new LoginPage();
 
@@ -24,26 +26,24 @@ public class LoginPageTest extends TestBase {
 
     @Test
 
-    public void verifyUrlTest()
-    {
+    public void verifyUrlTest() {
         String expUrl = "https://www.saucedemo.com/";
         String actUrl = login.verifyUrlOfApp();
 
-        Assert.assertEquals(actUrl,expUrl);
+        Assert.assertEquals(actUrl, expUrl);
     }
 
     @Test
-    public void verifyLoginTest()
-    {
-        String expURL= "https://www.saucedemo.com/inventory.html";
-     String actURl  = login.loginToApplication();
-     Assert.assertEquals(actURl,expURL);
+    public void verifyLoginTest() throws FileNotFoundException, InterruptedException {
+        String expURL = "https://www.saucedemo.com/inventory.html";
+        String actURl = login.loginToApplication();
+        Assert.assertEquals(actURl, expURL);
     }
+
     @Test
-    public void verifyLoginLogoTest()
-    {
+    public void verifyLoginLogoTest() {
         boolean result = login.verifyLoginLogo();
-        Assert.assertEquals(result,true);
+        Assert.assertEquals(result, true);
     }
 
     @Test
